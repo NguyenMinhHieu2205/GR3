@@ -1,0 +1,217 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui_controller.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/input_controller.gd" id="2"]
+
+[node name="GameBoard" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="RootVBox" type="VBoxContainer" parent="MarginContainer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 12
+
+[node name="HeaderBar" type="HBoxContainer" parent="MarginContainer/RootVBox"]
+theme_override_constants/separation = 8
+
+[node name="MenuButton" type="Button" parent="MarginContainer/RootVBox/HeaderBar"]
+text = "Về menu"
+
+[node name="HeaderSpacer" type="Control" parent="MarginContainer/RootVBox/HeaderBar"]
+size_flags_horizontal = 3
+
+[node name="TimeLabel" type="Label" parent="MarginContainer/RootVBox/HeaderBar"]
+text = ""
+
+[node name="RootHBox" type="HBoxContainer" parent="MarginContainer/RootVBox"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 18
+
+[node name="LeftColumn" type="VBoxContainer" parent="MarginContainer/RootVBox/RootHBox"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="BoardCard" type="PanelContainer" parent="MarginContainer/RootVBox/RootHBox/LeftColumn"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BoardBox" type="VBoxContainer" parent="MarginContainer/RootVBox/RootHBox/LeftColumn/BoardCard"]
+theme_override_constants/separation = 10
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="BoardTitle" type="Label" parent="MarginContainer/RootVBox/RootHBox/LeftColumn/BoardCard/BoardBox"]
+text = "Bảng chữ"
+
+[node name="BoardGrid" type="GridContainer" parent="MarginContainer/RootVBox/RootHBox/LeftColumn/BoardCard/BoardBox"]
+size_flags_horizontal = 4
+size_flags_vertical = 4
+columns = 12
+
+[node name="RightColumn" type="VBoxContainer" parent="MarginContainer/RootVBox/RootHBox"]
+custom_minimum_size = Vector2(260, 0)
+size_flags_horizontal = 1
+theme_override_constants/separation = 10
+
+[node name="ControlCard" type="PanelContainer" parent="MarginContainer/RootVBox/RootHBox/RightColumn"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ControlBox" type="VBoxContainer" parent="MarginContainer/RootVBox/RootHBox/RightColumn/ControlCard"]
+theme_override_constants/separation = 8
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="ClueTitle" type="Label" parent="MarginContainer/RootVBox/RootHBox/RightColumn/ControlCard/ControlBox"]
+text = "Gợi ý"
+autowrap_mode = 2
+
+[node name="ClueList" type="HFlowContainer" parent="MarginContainer/RootVBox/RootHBox/RightColumn/ControlCard/ControlBox"]
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="ActionRow" type="HBoxContainer" parent="MarginContainer/RootVBox/RootHBox/RightColumn/ControlCard/ControlBox"]
+theme_override_constants/separation = 8
+
+[node name="ReplayButton" type="Button" parent="MarginContainer/RootVBox/RootHBox/RightColumn/ControlCard/ControlBox/ActionRow"]
+text = "Chơi lại"
+
+[node name="HintLetterButton" type="Button" parent="MarginContainer/RootVBox/RootHBox/RightColumn/ControlCard/ControlBox/ActionRow"]
+text = "Lộ 1 chữ"
+
+[node name="HintWordButton" type="Button" parent="MarginContainer/RootVBox/RootHBox/RightColumn/ControlCard/ControlBox/ActionRow"]
+text = "Lộ cả từ"
+
+[node name="GuessTitle" type="Label" parent="MarginContainer/RootVBox/RootHBox/RightColumn/ControlCard/ControlBox"]
+text = "Từ đoán"
+
+[node name="GuessRow" type="HBoxContainer" parent="MarginContainer/RootVBox/RootHBox/RightColumn/ControlCard/ControlBox"]
+theme_override_constants/separation = 8
+
+[node name="GuessInput" type="LineEdit" parent="MarginContainer/RootVBox/RootHBox/RightColumn/ControlCard/ControlBox/GuessRow"]
+size_flags_horizontal = 3
+placeholder_text = "Nhập từ đoán"
+
+[node name="GuessButton" type="Button" parent="MarginContainer/RootVBox/RootHBox/RightColumn/ControlCard/ControlBox/GuessRow"]
+text = "Đoán"
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/RootVBox/RootHBox/RightColumn/ControlCard/ControlBox"]
+text = ""
+
+[node name="StatsLabel" type="Label" parent="MarginContainer/RootVBox/RootHBox/RightColumn/ControlCard/ControlBox"]
+text = ""
+autowrap_mode = 2
+
+[node name="CompletionCard" type="PanelContainer" parent="MarginContainer/RootVBox/RootHBox/RightColumn"]
+size_flags_vertical = 3
+visible = false
+
+[node name="CompletionBox" type="VBoxContainer" parent="MarginContainer/RootVBox/RootHBox/RightColumn/CompletionCard"]
+theme_override_constants/separation = 8
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="StatsTitle" type="Label" parent="MarginContainer/RootVBox/RootHBox/RightColumn/CompletionCard/CompletionBox"]
+text = "Hoàn thành màn"
+
+[node name="CompletionRow" type="HBoxContainer" parent="MarginContainer/RootVBox/RootHBox/RightColumn/CompletionCard/CompletionBox"]
+theme_override_constants/separation = 8
+
+[node name="CompletionLabel" type="Label" parent="MarginContainer/RootVBox/RootHBox/RightColumn/CompletionCard/CompletionBox/CompletionRow"]
+text = "Hoàn thành"
+
+[node name="CompletionBar" type="ProgressBar" parent="MarginContainer/RootVBox/RootHBox/RightColumn/CompletionCard/CompletionBox/CompletionRow"]
+min_value = 0.0
+max_value = 100.0
+value = 0.0
+size_flags_horizontal = 3
+
+[node name="AccuracyRow" type="HBoxContainer" parent="MarginContainer/RootVBox/RootHBox/RightColumn/CompletionCard/CompletionBox"]
+theme_override_constants/separation = 8
+
+[node name="AccuracyLabel" type="Label" parent="MarginContainer/RootVBox/RootHBox/RightColumn/CompletionCard/CompletionBox/AccuracyRow"]
+text = "Tỉ lệ đúng"
+
+[node name="AccuracyBar" type="ProgressBar" parent="MarginContainer/RootVBox/RootHBox/RightColumn/CompletionCard/CompletionBox/AccuracyRow"]
+min_value = 0.0
+max_value = 100.0
+value = 0.0
+size_flags_horizontal = 3
+
+[node name="HistoryTitle" type="Label" parent="MarginContainer/RootVBox/RootHBox/RightColumn/CompletionCard/CompletionBox"]
+text = "Lịch sử đoán"
+
+[node name="HistoryList" type="VBoxContainer" parent="MarginContainer/RootVBox/RootHBox/RightColumn/CompletionCard/CompletionBox"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="WinOverlay" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.55)
+
+[node name="WinPopup" type="PanelContainer" parent="WinOverlay"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -210.0
+offset_right = 220.0
+offset_bottom = 210.0
+
+[node name="WinBox" type="VBoxContainer" parent="WinOverlay/WinPopup"]
+theme_override_constants/separation = 10
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="WinTitle" type="Label" parent="WinOverlay/WinPopup/WinBox"]
+text = "Hoàn thành màn chơi"
+
+[node name="WinSummary" type="Label" parent="WinOverlay/WinPopup/WinBox"]
+text = ""
+autowrap_mode = 2
+
+[node name="WinStats" type="Label" parent="WinOverlay/WinPopup/WinBox"]
+text = ""
+autowrap_mode = 2
+
+[node name="WinProgress" type="ProgressBar" parent="WinOverlay/WinPopup/WinBox"]
+min_value = 0.0
+max_value = 100.0
+value = 0.0
+size_flags_horizontal = 3
+
+[node name="WinButtons" type="HBoxContainer" parent="WinOverlay/WinPopup/WinBox"]
+theme_override_constants/separation = 8
+
+[node name="WinContinueButton" type="Button" parent="WinOverlay/WinPopup/WinBox/WinButtons"]
+text = "Chơi tiếp"
+
+[node name="WinMenuButton" type="Button" parent="WinOverlay/WinPopup/WinBox/WinButtons"]
+text = "Về menu"
+
+[node name="InputController" type="Node" parent="."]
+script = ExtResource("2")
